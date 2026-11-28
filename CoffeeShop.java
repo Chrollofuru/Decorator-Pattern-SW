@@ -1,13 +1,11 @@
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
-// 1. Component interface
 interface Coffee {
     String getDescription();
     double getCost();
 }
 
-// 2. Concrete component
 class BlackCoffee implements Coffee {
     @Override
     public String getDescription() {
@@ -20,7 +18,6 @@ class BlackCoffee implements Coffee {
     }
 }
 
-// 3. Decorator abstraction
 abstract class CoffeeDecorator implements Coffee {
     private final Coffee wrappedCoffee;
 
@@ -39,7 +36,6 @@ abstract class CoffeeDecorator implements Coffee {
     }
 }
 
-// 4. Concrete decorators
 class Milk extends CoffeeDecorator {
     public Milk(Coffee coffee) {
         super(coffee);
@@ -72,7 +68,6 @@ class CaramelSyrup extends CoffeeDecorator {
     }
 }
 
-// Client code
 public class CoffeeShop {
     public static void main(String[] args) throws Exception {
         PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8.name());
